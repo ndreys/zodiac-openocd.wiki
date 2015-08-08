@@ -13,7 +13,7 @@ In a separate terminal do the following:
 ```
 $ git clone https://bitbucket.org/pid1solutions/zodiac-vybrid-uboot.git
 $ cd zodiac-vybrid-uboot
-$ git checkout zii-stable
+$ git checkout semihosting-backport
 $ export ARCH=arm
 $ export CROSS_COMPILE=arm-none-eabi- # arm-none-eabi toolcahin can be obtained from https://launchpad.net/gcc-arm-embedded
 $ make zii-vf610_dev
@@ -29,3 +29,16 @@ in `GDB` prompt:
 (gdb) mon arm core_state arm
 (gdb) c
 ```
+
+To use semihosting do:
+
+```
+(gdb) mon arm semihosting enable
+```
+
+Then in U-Boot you can do:
+
+```
+=> smhload <file path relative to OpenOCD's ${PWD}> <address of memory>
+```
+to content of files on the host into target's memory
