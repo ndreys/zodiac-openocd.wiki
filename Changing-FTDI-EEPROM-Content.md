@@ -1,14 +1,14 @@
 #Intro
 
-Unfortunately the version of the `ftdi_eeprom` tool that is availible
+Unfortunately the version of the `ftdi_eeprom` tool that is available
 from Debian repositories is 6 years old and doesn't work well with the
 FTDI chip found on Zii VF610 development board. In order to program
 the contents of EEPROM attached to FTDI chip on that board a more
 recent version of that tool have to be built from source.
 
-#Build Prerequsites
+#Build Prerequisites
 
-In order to install all of the prerequsites do the following:
+In order to install all of the prerequisites do the following:
 
 	sudo apt-get install build-essential cmake libusb-1.0-0-dev libconfuse-dev
 
@@ -26,15 +26,15 @@ After that, build the source code:
 	cmake  -DCMAKE_INSTALL_PREFIX="/usr" ../
 	make
 
-Optionally, to install the tools systemwide(probably not necessary) you can do:
+Optionally, to install the tools system wide(probably not necessary) you can do:
 
 	sudo make install
 
 #Verifying Adapter's USB Vendor And Product IDs
 
-This guid is written with the assumptions that the FTDI adapter being
+This guide is written with the assumption that the FTDI adapter being
 programmed has VID:PID combination of 0x0403:0x6011. This can be
-checked by unpligging the adapter, doing:
+checked by unplugging the adapter, doing:
 
 	sudo dmesg -c
 
@@ -63,6 +63,6 @@ directory is still `build` from above):
 
 	sudo ./ftdi_eeprom --device i:0x0403:0x6011 --flash-eeprom ftdi.cfg
 
-`manufacturet`, `product` and `serial` parameter above can be changed
-to contain arbitarty values, provided that those values do not exceed
+`manufacture`, `product` and `serial` parameter above can be changed
+to contain arbitrary values, provided that those values do not exceed
 EEPROM capacity
