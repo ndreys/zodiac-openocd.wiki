@@ -10,7 +10,7 @@ P1 on debug daughter board are shorted as well.
 
 It is assumed that all of the following steps are going to be executed
 on a Linux machine with some flavour of GCC ARM toolchain
-installed. One possible candidate would be 'arm-none-eabi-gcc' from
+installed. One possible(and very highly recommended) candidate would be 'arm-none-eabi-gcc' from
 [this site](https://launchpad.net/gcc-arm-embedded).
 
 ### Building OpenOCD
