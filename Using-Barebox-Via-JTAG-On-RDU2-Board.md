@@ -1,0 +1,78 @@
+### Initial Smihosting Setup
+
+To set up access to host's filesystem via JTAG do the following in
+Barebox command line:
+
+```
+mkdir /mnt/host
+mount -t smhfs /dev/null /mnt/host
+```
+
+After this all of the files from OpenOCD's current working directory
+should be accesible at '/mnt/host'
+
+
+### Changing MAC address in OCOTP (via serial console)
+
+To permanently program fuses with a MAC address do the following:
+
+```
+> ocotp0.sense_enable=1
+> ocotp0.permanent_write_enable=1
+> ocotp0.mac_addr=aa:bb:ee:cc:dd:ee
+```
+
+### Accesing I2C EEPROM
+
+To read the contents of EERPOM into a file on the host do:
+
+```
+> cp /dev/eeprom0 /mnt/host/eeprom-dump.bin
+```
+
+To write the contents of a file on a host into EERPOM do:
+
+```
+> cp /mnt/host/eeprom-dump.bin /dev/eeprom0
+```
+
+### Accessing SD/eMMC
+
+To read the card inserted into slot J8 do:
+
+```
+> mmc1.probe=1
+```
+
+After that you can access device as a whole via '/dev/mmc1' and its
+individual partitions via `/dev/mmc1.n' where 'n' is a partition
+number. For example:
+
+```
+> cp /dev/mmc1 /mnt/host/mmc1.bin
+```
+
+should copy the contents of SD card in slot J8 into a file 'mmc1.bin'
+
+Replace 'mmc1' with 'mmc2' for SD slot J9 and with 'mmc3' for eMMC.
+
+### Accessing SPI NOR flash
+
+SPI NOR flash can be accessed via '/dev/m25p0' device. To erase the
+deivce do the following:
+
+```
+> erase /dev/m25p0
+```
+
+To write do:
+
+```
+> cp /mnt/host/data.bin /dev/m25p0
+```
+
+To read do:
+
+```
+> cp /dev/m25p0 /mnt/host/data.bin
+```
