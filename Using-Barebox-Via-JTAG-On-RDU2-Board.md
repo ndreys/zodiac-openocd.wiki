@@ -76,3 +76,20 @@ To read do:
 ```
 > cp /dev/m25p0 /mnt/host/data.bin
 ```
+
+### Programming SPI NOR Flash With Barebox Image
+
+To programm SPI NOR flash with barebox image do the following:
+
+	- Copy '<barebox>/images/barebox-zii-imx6q-rdu2.img' to a SD card
+    (FAT partition is recommended)
+	- Insert SD card into SD slot J8
+	- In barebox prompt do:
+	```
+	> mmc1.probe=1
+	> mkdir /mnt/sd
+	> mount /dev/mmc1.0 /mnt/sd
+	> erase /dev/m25p0.barebox
+	> cp /mnt/sd/barebox-zii-imx6q-rdu2.img /dev/m25p0.barebox
+	```
+	- Configure PIC MCU to bootstrap i.MX6 from SPI NOR
