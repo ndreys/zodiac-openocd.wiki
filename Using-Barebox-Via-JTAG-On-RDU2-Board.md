@@ -108,3 +108,14 @@ To programm SPI NOR flash with barebox image do the following:
 > cp /host/barebox-zii-imx6q-rdu2.img /dev/m25p0.barebox
    ```
 * Configure PIC MCU to bootstrap i.MX6 from SPI NOR
+
+### Reading Measurementes From TEMPMON IP Block
+
+As of now, TEMPMON IP block is accessible in two ways (it may change once the driver is reviewed upstream):
+
+* Raw 'int' (4 byte) values are avialible via `/dev/imx-thermal`
+* ASCII representation is availible by executing
+  
+  ```
+  > echo $thermal0.temperature
+  ```
