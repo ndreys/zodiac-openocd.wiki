@@ -59,7 +59,7 @@ Replace 'mmc1' with 'mmc2' for SD slot J9 and with 'mmc3' for eMMC.
 ### Accessing SPI NOR flash
 
 SPI NOR flash can be accessed via '/dev/m25p0' device. To erase the
-deivce do the following:
+device do the following:
 
 ```
 > erase /dev/m25p0
@@ -79,7 +79,7 @@ To read do:
 
 ### Programming SPI NOR Flash With Barebox Image (via SD Card)
 
-To programm SPI NOR flash with barebox image do the following:
+To program SPI NOR flash with barebox image do the following:
 * Copy '<barebox>/images/barebox-zii-imx6q-rdu2.img' to a SD card
   (FAT partition is recommended)
 * Insert SD card into SD slot J8
@@ -97,7 +97,7 @@ To programm SPI NOR flash with barebox image do the following:
 
 ### Programming SPI NOR Flash With Barebox Image (via SD Semihosting)
 
-To programm SPI NOR flash with barebox image do the following:
+To program SPI NOR flash with barebox image do the following:
 * Copy '<barebox>/images/barebox-zii-imx6q-rdu2.img' to '<openocd>'
 * In barebox prompt do:
   
@@ -109,13 +109,38 @@ To programm SPI NOR flash with barebox image do the following:
    ```
 * Configure PIC MCU to bootstrap i.MX6 from SPI NOR
 
-### Reading Measurementes From TEMPMON IP Block
+### Reading Measurements From TEMPMON IP Block
 
 As of now, TEMPMON IP block is accessible in two ways (it may change once the driver is reviewed upstream):
 
-* Raw 'int' (4 byte) values are avialible via `/dev/imx-thermal`
-* ASCII representation is availible by executing
+* Raw 'int' (4 byte) values are available via `/dev/imx-thermal`
+* ASCII representation is available by executing
   
   ```
   > echo $thermal0.temperature
   ```
+
+### Reading Measurements From LM75 Sensor Connected To i.MX6
+
+The readings from that sensors are available via:
+
+  ```
+  > hwmon
+  ```
+
+### Accessing SATA Drive
+
+To detect the drive connected via SATA do:
+
+```
+> ata0.probe=1
+```
+
+After that you can access device as a whole via '/dev/ata0'
+For example:
+
+```
+> cp /dev/ata0 /mnt/host/ata0.bin
+```
+
+should copy the contents of SATA into a file 'ata0.bin'
