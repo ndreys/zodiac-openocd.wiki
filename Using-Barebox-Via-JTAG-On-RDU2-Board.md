@@ -144,3 +144,13 @@ For example:
 ```
 
 should copy the contents of SATA into a file 'ata0.bin'
+
+### Performing MMDC Calibration
+
+MMDC calibration commands are available in IRAM bootable image and can be accessed as follows:
+
+```
+> mmdc -t dqs # For DQS calibration
+> mmdc -t write-level # For write-level calibration
+> mmdc -p # For printing results of the calibration
+```
