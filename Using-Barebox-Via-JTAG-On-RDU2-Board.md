@@ -19,7 +19,7 @@ To permanently program fuses with a MAC address do the following:
 ```
 > ocotp0.sense_enable=1
 > ocotp0.permanent_write_enable=1
-> ocotp0.mac_addr=aa:bb:ee:cc:dd:ee
+> ocotp0.mac_addr=ec:fa:aa:aa:bb:cc
 ```
 
 ### Accesing I2C EEPROM
