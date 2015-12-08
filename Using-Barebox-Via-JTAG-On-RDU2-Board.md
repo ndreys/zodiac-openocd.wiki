@@ -26,13 +26,13 @@ With the RDU2, the first three octets of the MAC address are always "ec:fa:aa" a
 Here's what it looks like when executed:
 
 ```
-barebox@ZII RDU2 Board:/dev echo $ocotp0.mac_addr 
+barebox@ZII RDU2 Board:/dev echo $ocotp0.mac_addr
 00:00:00:00:00:00
 barebox@ZII RDU2 Board:/dev ocotp0.sense_enable=1
 barebox@ZII RDU2 Board:/dev ocotp0.permanent_write_enable=1
 barebox@ZII RDU2 Board:/dev ocotp0.mac_addr=ec:fa:aa:00:05:4a
 imx_ocotp 21bc000.ocotp: reloading shadow registers...
-barebox@ZII RDU2 Board:/dev echo $ocotp0.mac_addr            
+barebox@ZII RDU2 Board:/dev echo $ocotp0.mac_addr
 ec:fa:aa:00:05:4a
 ```
 
