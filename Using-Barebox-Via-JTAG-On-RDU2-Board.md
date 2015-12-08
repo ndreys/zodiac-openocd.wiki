@@ -105,7 +105,7 @@ To program SPI NOR flash with barebox image do the following:
 > mkdir /mnt/host
 > mount -t smhfs /dev/null /mnt/host
 > erase /dev/m25p0.barebox
-> cp /host/barebox-zii-imx6q-rdu2.img /dev/m25p0.barebox
+> cp /mnt/host/barebox-zii-imx6q-rdu2.img /dev/m25p0.barebox
    ```
 * Configure PIC MCU to bootstrap i.MX6 from SPI NOR
 
