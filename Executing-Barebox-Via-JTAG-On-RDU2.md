@@ -17,7 +17,7 @@ installed. One possible(and very highly recommended) candidate would be 'arm-non
 
 To build OpenOCD do the following:
 ```
-$ git clone git@github.com:ndreys/zodiac-openocd.git
+$ git clone https://github.com/ndreys/zodiac-openocd.git
 $ cd zodiac-openocd
 $ git checkout imx6q
 $ ./bootstrap
