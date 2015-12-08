@@ -21,6 +21,7 @@ To permanently program fuses with a MAC address do the following:
 > ocotp0.permanent_write_enable=1
 > ocotp0.mac_addr=ec:fa:aa:aa:bb:cc
 ```
+With the RDU2, the first three octets of the MAC address are always "ec:fa:aa" as that's Zodiac's vendor code.  The last three octets are the hex equivalent of the serial number of the RDU2 mainboard.  So, for example, if the serial number is 3658, the full MAC address would be "ec:fa:aa:00:05:4a".
 
 ### Accesing I2C EEPROM
 
