@@ -38,7 +38,7 @@ $ src/openocd -s tcl -f tcl/board/zii-rdu2-with-dcd.cfg
 To build Barebox execute following commands:
 
 ```
-$ git clone git@github.com:ndreys/zodiac-barebox.git
+$ git clone https://github.com/ndreys/zodiac-barebox.git
 $ cd zodiac-barebox
 $ git checkout imx6-iram
 $ make ARCH=arm CROSS_COMPILE=arm-none-eabi zii_imx6q_sram_defconfig
@@ -58,7 +58,7 @@ $ scripts/zii-boot-from-iram.sh
 
 To build Barebox execute following commands:
 ```
-$ git clone git@github.com:ndreys/zodiac-barebox.git
+$ git clone https://github.com/ndreys/zodiac-barebox.git
 $ cd zodiac-barebox
 $ git checkout imx6-iram
 $ make ARCH=arm CROSS_COMPILE=arm-none-eabi zii_imx6q_rdu2_defconfig
