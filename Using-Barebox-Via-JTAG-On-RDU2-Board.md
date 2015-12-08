@@ -111,13 +111,10 @@ To program SPI NOR flash with barebox image do the following:
 
 ### Reading Measurements From TEMPMON IP Block
 
-As of now, TEMPMON IP block is accessible in two ways (it may change once the driver is reviewed upstream):
+The readings from that sensors are available via:
 
-* Raw 'int' (4 byte) values are available via `/dev/imx-thermal`
-* ASCII representation is available by executing
-  
   ```
-  > echo $thermal0.temperature
+  > hwmon
   ```
 
 ### Reading Measurements From LM75 Sensor Connected To i.MX6
