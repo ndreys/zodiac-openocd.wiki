@@ -109,7 +109,7 @@ To program SPI NOR flash with barebox image do the following:
 
 * Configure PIC MCU to bootstrap i.MX6 from SPI NOR
 
-### Programming SPI NOR Flash With Barebox Image (via SD Semihosting)
+### Programming SPI NOR Flash With Barebox Image (via Semihosting)
 
 To program SPI NOR flash with barebox image do the following:
 * Copy '<barebox>/images/barebox-zii-imx6q-rdu2.img' to '<openocd>'
