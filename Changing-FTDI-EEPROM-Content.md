@@ -10,7 +10,7 @@ recent version of that tool have to be built from source.
 
 In order to install all of the prerequisites do the following:
 
-	sudo apt-get install build-essential cmake libusb-1.0-0-dev libconfuse-dev
+	sudo apt-get install git build-essential cmake libusb-1.0-0-dev libconfuse-dev
 
 #Building
 
