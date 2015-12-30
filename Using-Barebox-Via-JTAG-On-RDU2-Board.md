@@ -25,7 +25,7 @@ To permanently program fuses with a MAC address do the following:
 ```
 Here's what an i.MX51 fuse programming looks like:
 barebox@Zodiac NUI board:/ iim.permanent_write_enable=1
-barebox@Zodiac NUI board:/ iim.explicit_sense_enable=1 
+barebox@Zodiac NUI board:/ iim.explicit_sense_enable=1
 barebox@Zodiac NUI board:/ iim.ethaddr0=ec:fa:aa:00:00:48
 imx_iim 83f98000.iim: regul: 00000000
 ```
@@ -106,7 +106,7 @@ To program SPI NOR flash with barebox image do the following:
   (FAT partition is recommended)
 * Insert SD card into SD slot J8
 * In barebox prompt do:
-  
+
   ```
 > mmc1.probe=1
 > mkdir /mnt/sd
@@ -122,7 +122,7 @@ To program SPI NOR flash with barebox image do the following:
 To program SPI NOR flash with barebox image do the following:
 * Copy '<barebox>/images/barebox-zii-imx6q-rdu2.img' to '<openocd>'
 * In barebox prompt do:
-  
+
   ```
 > mkdir /mnt/host
 > mount -t smhfs /dev/null /mnt/host
@@ -172,4 +172,68 @@ MMDC calibration commands are available in IRAM bootable image and can be access
 > mmdc -t dqs # For DQS calibration
 > mmdc -t write-level # For write-level calibration
 > mmdc -p # For printing results of the calibration
+
+### Programming Minimal Flashless Configuration Into i210's iNVM
+
+Below are the steps the were used to configure i210 in order to be
+able to do basic functionality test ("ping") in Linux, note however:
+
+a) These setting are by no means final, and, most likely, for optimal
+performance Intel's FAE feedback should be solicited
+
+b) As experiment shows none of the steps below are necessary to use
+i210 in Barebox (at least for a basic "ping" test functionality)
+
+
+* Configure iNVM to program word 0x0D with device id 0x157B
+
+	```
+> mw -l -d /dev/e1000-invm0 0x00 0x157B1A11
+	```
+
+* Configure iNVM to program word 0x0A with 0x402f
+
+	```
+> mw -l -d /dev/e1000-invm0 0x04 0x402F1411
+	```
+
+* Configure iNVM to pre-populate MAC address (this
+  particular example uses "A0:36:9F:69:4C:54" as an example, replace
+  appropriate bytes with desired values):
+
+	```
+> mw -l -d /dev/e1000-invm0 0x08 0x36a00019
+> mw -l -d /dev/e1000-invm0 0x0c 0x689f0219
+> mw -l -d /dev/e1000-invm0 0x10 0x544c0419
+	```
+
+Note: All of the commands above assume a pristine iNVM, if it is not
+the case, please replace given offset with the ones that are more
+appropriate to your particular configuration
+
+Note: To dump you current iNVM state use:
+
+```
+> md -l -s /dev/e1000-invm0
+```
+
+### Configuring Network Interfaces
+
+Built-in i.MX6 FEC can be configured via DHCP as follows:
+
+```
+> ifup eth0
+```
+
+On-board i210 chip is configured using a very similar command
+
+```
+> ifup eth1
+```
+
+To select which interface Barebox is going to use for data transfer
+do:
+
+```
+> ethact eth<n>
 ```
