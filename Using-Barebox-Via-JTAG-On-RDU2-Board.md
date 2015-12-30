@@ -172,6 +172,7 @@ MMDC calibration commands are available in IRAM bootable image and can be access
 > mmdc -t dqs # For DQS calibration
 > mmdc -t write-level # For write-level calibration
 > mmdc -p # For printing results of the calibration
+```
 
 ### Programming Minimal Flashless Configuration Into i210's iNVM
 
