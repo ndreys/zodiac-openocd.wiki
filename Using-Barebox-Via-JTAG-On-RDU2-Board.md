@@ -1,4 +1,4 @@
-### Initial Smihosting Setup
+### Initial Semihosting Setup
 
 To set up access to host's filesystem via JTAG do the following in
 Barebox command line:
