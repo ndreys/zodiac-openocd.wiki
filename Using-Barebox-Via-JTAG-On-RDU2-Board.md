@@ -238,3 +238,26 @@ do:
 ```
 > ethact eth<n>
 ```
+
+
+### Uploading Files Via Serial
+
+To upload binary via XMODEM in Barebox command prompt do:
+
+```
+> loadx -f <arbitrary filename>
+``` 
+
+and then use your serial communication tool to upload a file to the device. In `minicom` it can be done by pressing "C-a z s", selecting "xmodem" and then selecting a file you want to upload.
+
+### Executing New Barebox Image From Barebox
+
+Executing new barebox from the shell of the old one can be accomplished using the following steps:
+
+1. Upload `images/barebox-zii-imx6q-rdu2.img` via Semihosting, SD card of XMODEM
+2. In barebox's shell do:
+  
+  ```
+> bootm -f -e 0x1050 <path to barebox-zii-imx6q-rdu2.img>
+  ```
+
