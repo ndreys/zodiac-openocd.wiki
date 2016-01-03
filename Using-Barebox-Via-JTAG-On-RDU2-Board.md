@@ -245,10 +245,10 @@ do:
 To upload binary via XMODEM in Barebox command prompt do:
 
 ```
-> loadx -f <arbitrary filename>
+> loadx -b <baud> -f <arbitrary filename>
 ``` 
 
-and then use your serial communication tool to upload a file to the device. In `minicom` it can be done by pressing "C-a z s", selecting "xmodem" and then selecting a file you want to upload.
+and then use your serial communication tool to upload a file to the device at baud rate of <baud> (up to 4 MBaud have been tested to work successfully). In `minicom` it can be done by pressing "C-a z s", selecting "xmodem" and then selecting a file you want to upload.
 
 ### Executing New Barebox Image From Barebox
 
