@@ -42,7 +42,7 @@ $ git clone https://github.com/ndreys/zodiac-barebox.git
 $ cd zodiac-barebox
 $ git checkout imx6-iram
 $ make ARCH=arm CROSS_COMPILE=arm-none-eabi zii_imx6q_sram_defconfig
-$ make ARCH=arm CROSS_COMPILE=arm-none-eabi
+$ make ARCH=arm CROSS_COMPILE=arm-none-eabi-
 ```
 
 ### Executing Barebox (IRAM boot)
@@ -62,7 +62,7 @@ $ git clone https://github.com/ndreys/zodiac-barebox.git
 $ cd zodiac-barebox
 $ git checkout imx6-iram
 $ make ARCH=arm CROSS_COMPILE=arm-none-eabi zii_imx6q_rdu2_defconfig
-$ make ARCH=arm CROSS_COMPILE=arm-none-eabi
+$ make ARCH=arm CROSS_COMPILE=arm-none-eabi-
 ```
 
 ### Executing Barebox (DDR boot)
