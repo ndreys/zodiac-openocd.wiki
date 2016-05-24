@@ -199,13 +199,13 @@ i210 in Barebox (at least for a basic "ping" test functionality)
 	```
 
 * Configure iNVM to pre-populate MAC address (this
-  particular example uses "A0:36:9F:69:4C:54" as an example, replace
+  particular example uses "ec:fa:aa:01:XX:XX" as an example, replace
   appropriate bytes with desired values):
 
 	```
-> mw -l -d /dev/e1000-invm0 0x08 0x36a00019
-> mw -l -d /dev/e1000-invm0 0x0c 0x689f0219
-> mw -l -d /dev/e1000-invm0 0x10 0x544c0419
+> mw -l -d /dev/e1000-invm0 0x08 0xfaec0019
+> mw -l -d /dev/e1000-invm0 0x0c 0x01aa0219
+> mw -l -d /dev/e1000-invm0 0x10 0xXXXX0419
 	```
 
 Note: All of the commands above assume a pristine iNVM, if it is not
